@@ -14,7 +14,7 @@ StartupEvents.registry("item", event => {
 })
 ```
 
-# A Bow That Kills Zomnie And Skeleton And Can Instant Cure Villager
+# A Bow That Kills Zombie And Skeleton And Can Instant Cure Villager
 ```js
 StartupEvents.registry("item", event => {
     event.create("bow_golden", "bow").bow(bow => {
