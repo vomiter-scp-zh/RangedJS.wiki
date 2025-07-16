@@ -117,8 +117,6 @@ function getTotalSignal(/**@type {Internal.Player} */player){
  */
 global.bowRedHitBlockEvent = (event) => {
     const {arrow, block} = event
-    console.log(arrow||"NULL")
-    event.cancel()
 }
 
 /**
