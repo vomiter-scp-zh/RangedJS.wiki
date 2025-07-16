@@ -2,6 +2,22 @@
 Unable to pull when the player is not adjacent to redstone powered block. Natively infinite arrow. Speed and base damage increases with signal level of adjacent blocks.
 
 ```javascript
+StartupEvents.registry("item", event => {
+    event.create("bow_red", "bow").bow(bow => {
+        bow.modifyBow(attributes => {
+            attributes
+            .infinity()
+            .arrowSpeed(1)
+            .baseDamage(1)
+        })
+        .pull(event => global.bowRedPullEvent(event))
+        .pullTick(event => global.bowRedPullTickEvent(event))
+        .release(event => global.bowRedReleaseEvent(event))
+    })
+    .maxDamage(1000)
+})
+
+
 function getTotalSignal(/**@type {Internal.Player} */player){
     let signal = 0
     const {block, level} = player;
@@ -47,18 +63,4 @@ global.bowRedPullEvent = (event) => {
     arrow.setBaseDamage(arrow.baseDamage * signal / 15)
  }
 
-StartupEvents.registry("item", event => {
-    event.create("bow_red", "bow").bow(bow => {
-        bow.modifyBow(attributes => {
-            attributes
-            .infinity()
-            .arrowSpeed(1)
-            .baseDamage(1)
-        })
-        .pull(event => global.bowRedPullEvent(event))
-        .pullTick(event => global.bowRedPullTickEvent(event))
-        .release(event => global.bowRedReleaseEvent(event))
-    })
-    .maxDamage(1000)
-})
 ```
