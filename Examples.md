@@ -1,22 +1,103 @@
+# A Bow That Is Powerful But Need More Time To Pull
+```js
+StartupEvents.registry("item", event => {
+    event.create("bow_diamond", "bow").bow(bow => {
+        bow
+        .modifyBow(attribute => {
+            attribute
+            .arrowSpeed(8)
+            .baseDamage(6)
+            .fullChargeTick(40)
+        })
+    })
+    .maxDamage(3000)
+})
+```
+
+# A Bow That Kills Zomnie And Skeleton And Can Instant Cure Villager
+```js
+StartupEvents.registry("item", event => {
+    event.create("bow_golden", "bow").bow(bow => {
+        bow
+        .modifyBow(attribute => {
+            attribute.flamingArrow()
+        })
+        .onArrowHit(arrow => {
+            arrow.hitEntity(event => {
+                const {entity} = event
+                if(entity.type == "minecraft:zombie" || entity.type == "minecraft:skeleton"){
+                    event.setDamage(event.damage * 3)
+                }
+                else if(entity.type == "minecraft:zombie_villager"){
+                    entity.mergeNbt({"ConversionTime": 0})
+                    event.cancel()
+                }
+            })
+            arrow.hitBlock(event => {
+                if(event.block.id == "minecraft:tnt") event.cancel()
+            })
+
+        })
+    })
+    .maxDamage(10)
+})
+```
+
+# A Bow That Takes Exp to Produce Arrow For you
+It also causes explosion when hit something having experience drop.
+```js
+StartupEvents.registry("item", event => {
+    event.create("bow_lapis", "bow").bow(bow => {
+        bow
+        .onUse(use => {
+            use.pull(event => {
+                const {player, bow} = event
+                if(player.getProjectile(bow).empty && !player.abilities.instabuild && player.xp > 10){
+                    player.setXp(player.xp - 10)
+                    player.give("minecraft:arrow")
+                }
+            })
+        })
+        .onArrowHit(arrow => {
+            arrow.postHurtEffect(livingEntity => {
+                const {level, x, y, z, experienceReward} = livingEntity
+                level.createExplosion(x, y, z)
+                .explosionMode("none")
+                .strength(experienceReward / 5)
+                .explode()
+            })
+        })
+    })
+    .maxDamage(1000)
+})
+
+```
+
 # Redstone Powered Bow
 Unable to pull when the player is not adjacent to redstone powered block. Natively infinite arrow. Speed and base damage increases with signal level of adjacent blocks.
 
 ```javascript
 StartupEvents.registry("item", event => {
     event.create("bow_red", "bow").bow(bow => {
-        bow.modifyBow(attributes => {
+        bow
+        .modifyBow(attributes => {
             attributes
             .infinity()
             .arrowSpeed(1)
             .baseDamage(1)
         })
-        .pull(event => global.bowRedPullEvent(event))
-        .pullTick(event => global.bowRedPullTickEvent(event))
-        .release(event => global.bowRedReleaseEvent(event))
+        .onUse(use => {
+            use
+            .pull(event => global.bowRedPullEvent(event))
+            .pullTick(event => global.bowRedPullTickEvent(event))
+            .release(event => global.bowRedReleaseEvent(event))
+        })
+        .onArrowHit(arrow => {
+            arrow.hitBlock(event => global.bowRedHitBlockEvent(event))
+        })
     })
     .maxDamage(1000)
 })
-
 
 function getTotalSignal(/**@type {Internal.Player} */player){
     let signal = 0
@@ -32,13 +113,23 @@ function getTotalSignal(/**@type {Internal.Player} */player){
 
 /**
  * 
+ * @param {Internal.ProjectileHitBlockEventJS} event 
+ */
+global.bowRedHitBlockEvent = (event) => {
+    const {arrow, block} = event
+    console.log(arrow||"NULL")
+    event.cancel()
+}
+
+/**
+ * 
  * @param {Internal.BowUseContext} event 
  */
 global.bowRedPullEvent = (event) => {
     const {player} = event
     const signal = getTotalSignal(player)
     if(signal < 15) event.cancel()
-    else event.setResult("allow") //make it pullable even if there's no arrow in inventory
+    else event.setResult("allow")
 }
 
 /**
@@ -62,5 +153,4 @@ global.bowRedPullEvent = (event) => {
     arrow.setDeltaMovement(arrow.deltaMovement.scale(signal / 15))
     arrow.setBaseDamage(arrow.baseDamage * signal / 15)
  }
-
 ```
