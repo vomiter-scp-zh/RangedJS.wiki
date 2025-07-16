@@ -1,7 +1,5 @@
-Redstone Powered Bow
-```
+# Redstone Powered Bow
 Unable to pull when the player is not adjacent to redstone powered block. Natively infinite arrow. Speed and base damage increases with signal level of adjacent blocks.
-```
 
 ```javascript
 function getTotalSignal(/**@type {Internal.Player} */player){
