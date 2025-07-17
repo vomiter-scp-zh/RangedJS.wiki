@@ -100,6 +100,7 @@ StartupEvents.registry("item", event => {
 })
 
 function getTotalSignal(/**@type {Internal.Player} */player){
+    $Direction = Java.loadClass("net.minecraft.core.Direction")
     let signal = 0
     const {block, level} = player;
     [block, block.up].forEach(block => {
