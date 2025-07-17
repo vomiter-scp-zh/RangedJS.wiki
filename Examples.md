@@ -145,7 +145,6 @@ global.bowRedPullEvent = (event) => {
  * @param {Internal.BowReleaseContext} event 
  */
   global.bowRedReleaseEvent = (event) => {
-    $Direction = Java.loadClass("net.minecraft.core.Direction")
     const {player, arrow} = event;
     const signal = getTotalSignal(player)
     arrow.setDeltaMovement(arrow.deltaMovement.scale(signal / 15))
