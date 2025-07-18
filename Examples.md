@@ -29,7 +29,10 @@ StartupEvents.registry("item", event => {
                     event.setDamage(event.damage * 3)
                 }
                 else if(entity.type == "minecraft:zombie_villager"){
+                    event.setDamage(0)
                     entity.mergeNbt({"ConversionTime": 0})
+                }
+                else if(entity.type == "minecraft:villager"){
                     event.cancel()
                 }
             })
