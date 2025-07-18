@@ -64,9 +64,9 @@ StartupEvents.registry("item", event => {
         .onArrowHit(arrow => {
             arrow.postHurtEffect(livingEntity => {
                 const {level, x, y, z, experienceReward} = livingEntity
-                level.createExplosion(x, y, z)
+                level.createExplosion(x, y + 1, z)
                 .explosionMode("none")
-                .strength(experienceReward / 5)
+                .strength(experienceReward / 2)
                 .explode()
             })
         })
