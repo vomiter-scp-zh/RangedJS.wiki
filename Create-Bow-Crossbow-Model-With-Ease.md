@@ -11,3 +11,8 @@ ClientEvents.highPriorityAssets(event => {
 
 # Crossbow
 For crossbow with id `kubejs:crossbowred`, the textures need to be `crossbowred_standby`, `crossbowred_pulling_0`, `crossbowred_pulling_1`, `crossbowred_pulling_2`, `crossbowred_pulling_arrow`, `crossbowred_pulling_firework` in corresponding folder.
+```js
+ClientEvents.highPriorityAssets(event => {
+    event.easyCrossbowModel("kubejs:crossbowred")
+})
+```
