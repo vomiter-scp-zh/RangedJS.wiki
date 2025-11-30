@@ -1,3 +1,17 @@
+# A Bow That Only Uses Spectral Arrow
+```js
+StartupEvents.registry("item", event => {
+    event.create("spectral_bow", "bow")
+    .bow(bow => {
+        bow.modifyBow(attribute => {
+            attribute.ammo((itemStack) => {
+                return itemStack.is(Items.SPECTRAL_ARROW);
+            })
+        })
+    })
+})
+```
+
 # A Bow That Is Powerful But Need More Time To Pull
 ```js
 StartupEvents.registry("item", event => {
