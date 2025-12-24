@@ -16,3 +16,12 @@ ClientEvents.highPriorityAssets(event => {
     event.easyCrossbowModel("kubejs:crossbowred")
 })
 ```
+
+# 1.21.1
+The thing was changed in 1.21.1 Neoforge. It exists, although probejs doesn't hint it.
+```js
+ClientEvents.generateAssets("last", event => {
+    event.easyBowModel("kubejs:yourbow")
+    event.easyCrossbowModel("kubejs:yourcrossbow")
+})
+```
